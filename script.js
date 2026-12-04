@@ -32,6 +32,8 @@ const products = [
 const money = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
 const deliveryMinimum = 30000;
 const productIconTypes = new Set(['tablet', 'liquid', 'inhaler', 'ampoule']);
+const homeView = document.querySelector('#inicio');
+const articlesView = document.querySelector('#articulos');
 const grid = document.querySelector('#product-grid');
 const emptyState = document.querySelector('#empty-state');
 const searchInput = document.querySelector('#search');
@@ -183,6 +185,23 @@ function closeCart() {
   if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
 }
 
+function syncPageView() {
+  const hash = window.location.hash;
+  const catalogHashes = ['#articulos', '#categorias', '#productos'];
+  const showCatalog = catalogHashes.includes(hash);
+
+  homeView.hidden = showCatalog;
+  articlesView.hidden = !showCatalog;
+
+  const target = hash === '#categorias'
+    ? document.querySelector('#categorias')
+    : hash === '#productos'
+      ? document.querySelector('#productos')
+      : showCatalog ? articlesView : homeView;
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  requestAnimationFrame(() => target.scrollIntoView({ behavior, block: 'start' }));
+}
+
 grid.addEventListener('click', event => {
   const button = event.target.closest('[data-add]');
   if (button) addToCart(button.dataset.add);
@@ -228,5 +247,7 @@ document.querySelector('#checkout').addEventListener('click', () => {
   showToast('Demo de tienda: conecta una pasarela para recibir pagos.');
 });
 
+window.addEventListener('hashchange', syncPageView);
+syncPageView();
 renderProducts();
 renderCart();

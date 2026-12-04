@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#142d46" />
     <meta name="description" content="Pharma Paisa: productos de laboratorio y marcas registradas. Domicilios en Melgar desde compras de $30.000." />
-    <title>Pharma Paisa — Tu farmacia de confianza</title>
+    <title>Pharma Paisa | Catálogo de productos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
@@ -39,7 +39,7 @@
         </g>
       </symbol>
     </svg>
-    <div class="announcement"><span class="announcement-dot"></span> Domicilios en Melgar desde compras de $30.000 <span class="announcement-separator">·</span> <a href="#productos">Ver productos</a></div>
+    <div class="announcement"><span class="announcement-dot"></span> Domicilios en Melgar desde compras de $30.000 <span class="announcement-separator">·</span> <a href="#articulos">Ver artículos</a></div>
 
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="Pharma Paisa, inicio">
@@ -48,8 +48,8 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#productos">Productos</a>
-        <a href="#categorias">Categorías</a>
+        <a href="#inicio">Inicio</a>
+        <a href="#articulos">Artículos</a>
       </nav>
 
       <button class="cart-trigger" id="cart-open" type="button" aria-label="Abrir carrito">
@@ -63,8 +63,8 @@
         <div class="hero-copy">
           <span class="eyebrow"><span class="eyebrow-spark">✚</span> PRODUCTOS DE LABORATORIO · MARCAS REGISTRADAS</span>
           <h1 id="hero-title">Pharma<br /><em>Paisa</em></h1>
-          <p>Encuentra tus medicamentos y productos de farmacia en un solo lugar, fácil y rápido.</p>
-          <a class="button button-dark" href="#productos">Ver productos <span aria-hidden="true">↗</span></a>
+          <p>Consulta el catálogo de productos de farmacia.</p>
+          <a class="button button-dark" href="#articulos">Ver artículos <span aria-hidden="true">↗</span></a>
           <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></i></span><span>Estamos en Melgar · dirección próximamente.</span></div>
         </div>
         <div class="hero-art" aria-label="Medicamentos de farmacia de Pharma Paisa" role="img">
@@ -73,7 +73,7 @@
           <div class="product-illustration bottle"><span class="bottle-cap"></span><span class="bottle-label"><b>Pharma<br />Paisa</b><small>MEDICAMENTOS</small></span></div>
           <div class="product-illustration jar"><span class="jar-lid"></span><span class="jar-label">SALUD<br /><small>PHARMA PAISA</small></span></div>
           <div class="quality-seal"><span>CUIDADO<br />CONFIABLE</span><b>✚</b></div>
-          <span class="art-caption">Tu farmacia, a tu manera</span>
+          <span class="art-caption">Productos farmacéuticos</span>
         </div>
         <div class="hero-bottom"><span>PHARMA PAISA</span><span class="hero-line"></span><span>DESDE MELGAR</span></div>
       </section>
@@ -82,13 +82,15 @@
         <div class="benefit"><span class="benefit-icon">⌁</span><span><b>Domicilios en Melgar</b><small>Desde compras de $30.000</small></span></div>
         <div class="benefit"><span class="benefit-icon">✚</span><span><b>Productos de laboratorio</b><small>Marcas registradas</small></span></div>
         <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span><b>Estamos en Melgar</b><small>Dirección próximamente</small></span></div>
-        <div class="benefit"><span class="benefit-icon">↗</span><span><b>Compra fácil</b><small>Revisa el catálogo</small></span></div>
+        <div class="benefit"><span class="benefit-icon">↗</span><span><b>Pedido en línea</b><small>Selecciona productos</small></span></div>
       </section>
+    </main>
 
+    <main class="catalog-view" id="articulos" hidden>
       <section class="shop-section" id="productos">
         <div class="section-heading">
-          <div><span class="eyebrow">CATÁLOGO PHARMA PAISA</span><h2>Productos de farmacia<span>.</span></h2><p>Productos de laboratorio y marcas registradas.</p></div>
-          <a class="text-link" href="#productos">Ver catálogo <span aria-hidden="true">↗</span></a>
+          <div><span class="eyebrow">CATÁLOGO PHARMA PAISA</span><h2>Artículos de farmacia<span>.</span></h2><p>Listado de productos disponibles.</p></div>
+          <a class="text-link" href="#inicio">← Inicio</a>
         </div>
 
         <aside class="medication-notice" role="note">
@@ -123,10 +125,10 @@
     <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-modal="true" role="dialog" aria-hidden="true" inert>
       <div class="drawer-head"><div><span class="eyebrow">TU SELECCIÓN</span><h2 id="cart-title">Mi carrito <span id="drawer-item-count">(0)</span></h2></div><button class="icon-button" id="cart-close" type="button" aria-label="Cerrar carrito">×</button></div>
       <div class="cart-items" id="cart-items"></div>
-      <div class="cart-empty" id="cart-empty"><span>♡</span><h3>Tu carrito está esperando.</h3><p>Agrega algo lindo para cuidarte.</p><button class="text-link" id="continue-shopping" type="button">Seguir comprando ↗</button></div>
+      <div class="cart-empty" id="cart-empty"><span aria-hidden="true">＋</span><h3>Carrito vacío</h3><p>Agrega productos para continuar.</p><button class="text-link" id="continue-shopping" type="button">Ver productos ↗</button></div>
       <div class="drawer-bottom" id="drawer-bottom" hidden>
         <div class="shipping-progress" id="shipping-progress" aria-live="polite">
-          <div class="shipping-progress-copy"><span id="shipping-progress-message">Suma productos para alcanzar el mínimo</span><b id="shipping-progress-amount">$0 de $30.000</b></div>
+          <div class="shipping-progress-copy"><span id="shipping-progress-message">Agrega productos para alcanzar el mínimo</span><b id="shipping-progress-amount">$0 de $30.000</b></div>
           <div class="shipping-progress-track" id="shipping-progress-bar" role="progressbar" aria-label="Progreso para alcanzar el mínimo de domicilio en Melgar" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="0"><span id="shipping-progress-fill"></span></div>
         </div>
         <p class="shipping-hint">✚ <span>Domicilios disponibles en Melgar desde compras de <b>$30.000</b>.</span></p>
